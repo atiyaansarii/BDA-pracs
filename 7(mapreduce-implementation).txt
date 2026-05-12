@@ -1,0 +1,35 @@
+Steps:
+1. Start Hadoop services by running start-dfs.cmd and start-yarn.cmd from C:\hadoop-3.3.0\sbin.
+
+Open Command Prompt as Administrator.
+
+Execute hadoop dfsadmin -safemode leave to turn OFF safe mode.
+
+Create input directory in HDFS using hadoop fs -mkdir /input_dir.
+
+Open browser and run http://localhost:9870 and verify the HDFS file system from Utilities → Browse the File System.
+
+Create a text file named input_file.txt in C:\.
+
+Write the following text inside the file:
+“Hadoop Window version is easy compared to Ubuntu version”.
+
+Copy the file into HDFS input directory using:
+hadoop fs -put C:/input_file.txt /input_dir
+
+Verify the file using:
+hadoop fs -ls /input_dir/
+
+Display the contents of the file using:
+hadoop dfs -cat /input_dir/input_file.txt
+
+Run the MapReduce Word Count program using:
+hadoop jar C:/hadoop-3.3.0/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.0.jar wordcount /input_dir /output_dir
+
+If any error occurs, copy MapReduceClient.jar into C:\ and execute:
+hadoop jar C:/MapReduceClient.jar wordcount /input_dir /output_dir
+
+Open browser and check the generated output inside output_dir.
+
+Alternatively, display the output on CMD using:
+hadoop dfs -cat /output_dir/*

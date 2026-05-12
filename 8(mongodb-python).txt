@@ -1,0 +1,158 @@
+Step A: Install MongoDB Database
+Step 1:
+
+Download MongoDB Community Server from:
+
+MongoDB Community Server Download
+
+Install the 64-bit version for Windows.
+
+Step 2:
+
+After downloading, open the .msi file and click Next on the startup screen.
+
+Step 3:
+Accept the End-User License Agreement.
+Click Next.
+Step 4:
+
+Click on Complete button to install all components.
+
+Step 5:
+Select Run service as Network Service user.
+Make note of the data directory.
+Click Next.
+Step 6:
+
+Click on Install button to start installation.
+
+Step 7:
+
+Wait for installation to complete and click Next.
+
+Step 8:
+
+Click on Finish to complete installation.
+
+Test MongoDB
+Step 1:
+
+Go to:
+
+C:\Program Files\MongoDB\Server\4.0\bin
+
+Double click on mongo.exe.
+
+Alternatively, open MongoDB desktop icon.
+
+Create directory for MongoDB files using CMD:
+
+C:\users\admin> cd\
+
+C:\> md data\db
+
+Step 2:
+
+Execute MongoDB server.
+
+Open another Command Prompt window and run:
+
+C:\> cd C:\Program Files\MongoDB\Server\4.0\bin
+
+C:\Program Files\MongoDB\Server\4.0\bin> mongod
+
+If error occurs, run:
+
+C:\Program Files\MongoDB\Server\4.0\bin> mongod --repair
+
+Step 3:
+
+Connect to MongoDB using Mongo Shell.
+
+Open another Command Prompt window and execute:
+
+C:\users\admin> cd C:\Program Files\MongoDB\Server\4.0\bin
+
+C:\Program Files\MongoDB\Server\4.0\bin> mongo
+
+Step 4: Install PyMongo
+
+Open another Command Prompt window.
+
+Check Python version and go to Python Scripts folder:
+
+C:\users\admin> cd C:\Program Files\Python311\Scripts
+
+Install PyMongo using:
+
+python -m pip install pymongo
+
+Note: -m option is used for module name.
+
+Step 5: Test PyMongo
+
+Open Python command prompt and run:
+
+import pymongo
+
+Now create and run the following programs.
+
+Program 1: Creating Database (create_db.py)
+import pymongo
+myclient = pymongo.MongoClient("mongodb://localhost:27017/")
+mydb = myclient["mybigdata"]
+print(myclient.list_database_names())
+Program 2: Creating Collection (create_collection.py)
+import pymongo
+myclient = pymongo.MongoClient("mongodb://localhost:27017/")
+mydb = myclient["mybigdata"]
+mycol = mydb["student"]
+print(mydb.list_collection_names())
+Program 3: Insert into Collection (insert_into_collection.py)
+import pymongo
+myclient = pymongo.MongoClient("mongodb://localhost:27017/")
+mydb = myclient["mybigdata"]
+mycol = mydb["student"]
+
+mydict = {"name":"Beena", "address":"Mumbai"}
+
+x = mycol.insert_one(mydict)
+Program 4: Insert Multiple Data into Collection (insert_many.py)
+import pymongo
+
+myclient = pymongo.MongoClient("mongodb://localhost:27017/")
+mydb = myclient["mybigdata"]
+mycol = mydb["student"]
+
+mylist = [
+{"name":"Khyati", "address":"Mumbai"},
+{"name":"Kruti", "address":"Mumbai"},
+{"name":"Nidhi", "address":"Pune"},
+{"name":"Komal", "address":"Pune"}
+]
+
+x = mycol.insert_many(mylist)
+Step 6: Test in MongoDB
+a. Display database list:
+
+show dbs
+
+b. Use database:
+
+use mybigdata
+
+c. Display collections:
+
+show collections
+
+d. Display first row from collection:
+
+db.student.findOne()
+
+e. Display all records from collection:
+
+db.student.find()
+
+f. Count number of rows in collection:
+
+db.student.count()

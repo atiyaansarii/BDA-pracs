@@ -1,0 +1,192 @@
+Code / Steps to Install Hadoop
+1. Install Java JDK 1.8
+2. Download Hadoop and extract and place under C drive
+3. Set Path in Environment Variables
+4. Config files under Hadoop directory
+5. Create folder datanode and namenode under data directory
+6. Edit HDFS and YARN files
+7. Set Java Home environment in Hadoop environment
+8. Setup Complete. Test by executing start-all.cmd
+
+There are two ways to install Hadoop, i.e.
+
+Single node
+Multi node
+
+Here, we use multi node cluster.
+
+1. Install Java
+Java JDK Link to download
+Oracle Java JDK 8 Download
+Extract and install Java in C:\Java
+Open cmd and type: javac -version
+
+2. Download Hadoop
+
+Apache Hadoop Download
+Right click .rar.gz file -> Show more options -> 7-Zip -> Extract to C:\Hadoop-3.3.0\
+
+3. Set the path JAVA_HOME Environment Variable
+
+4. Set the path HADOOP_HOME Environment Variable
+
+Click on New to both user variables and system variables.
+
+Click on: User Variable -> Path -> Edit -> Add path for Hadoop and Java upto bin
+
+5. Configurations
+
+Edit file:  C:/Hadoop-3.3.0/etc/hadoop/core-site.xml
+
+Paste the following XML code and save.
+
+<configuration>
+ <property>
+  <name>fs.defaultFS</name>
+  <value>hdfs://localhost:9000</value>
+ </property>
+</configuration>
+
+Rename:  mapred-site.xml.template to mapred-site.xml
+
+Edit file: C:/Hadoop-3.3.0/etc/hadoop/mapred-site.xml
+
+Paste the following XML code and save.
+
+<configuration>
+ <property>
+  <name>mapreduce.framework.name</name>
+  <value>yarn</value>
+ </property>
+</configuration>
+
+Create folder: data under:  C:\Hadoop-3.3.0
+
+Create folder: datanode under: C:\Hadoop-3.3.0\data
+
+Create folder: namenode under: C:\Hadoop-3.3.0\data
+
+Edit file: C:\Hadoop-3.3.0/etc/hadoop/hdfs-site.xml
+
+Paste XML code and save.
+
+<configuration>
+
+ <property>
+  <name>dfs.replication</name>
+  <value>1</value>
+ </property>
+
+ <property>
+  <name>dfs.namenode.name.dir</name>
+  <value>/hadoop-3.3.0/data/namenode</value>
+ </property>
+
+ <property>
+  <name>dfs.datanode.data.dir</name>
+  <value>/hadoop-3.3.0/data/datanode</value>
+ </property>
+
+</configuration>
+
+Edit file: C:/Hadoop-3.3.0/etc/hadoop/yarn-site.xml
+
+Paste XML code and save.
+
+<configuration>
+
+ <property>
+  <name>yarn.nodemanager.aux-services</name>
+  <value>mapreduce_shuffle</value>
+ </property>
+
+ <property>
+  <name>yarn.nodemanager.auxservices.mapreduce.shuffle.class</name>
+  <value>org.apache.hadoop.mapred.ShuffleHandler</value>
+ </property>
+
+ <property>
+  <name>yarn.resourcemanager.address</name>
+  <value>127.0.0.1:8032</value>
+ </property>
+
+ <property>
+  <name>yarn.resourcemanager.scheduler.address</name>
+  <value>127.0.0.1:8030</value>
+ </property>
+
+ <property>
+  <name>yarn.resourcemanager.resource-tracker.address</name>
+  <value>127.0.0.1:8031</value>
+ </property>
+
+</configuration>
+
+6. Edit Hadoop Environment File 
+Edit file: C:/Hadoop-3.3.0/etc/hadoop/hadoop-env.cmd
+
+Find: JAVA_HOME=%JAVA_HOME%
+
+Replace with:
+
+set JAVA_HOME="C:\Java\jdk1.8.0_361"
+
+7. Download Redistributable Package
+
+Download and run:
+
+VC_redist.x64.exe
+
+This is a redistributable package of the Visual C runtime code for 64-bit applications from Microsoft.
+
+8. Hadoop Configurations
+
+Download bin folder from: Hadoop Winutils GitHub Repository
+
+Copy the bin folder to: C:\Hadoop-3.3.0
+
+Replace the existing bin folder.
+
+9. Copy Timeline Service Jar File
+
+Copy: hadoop-yarn-server-timelineservice-3.0.3.jar  from:  ~\hadoop-3.0.3\share\hadoop\yarn\timelineservice
+
+to:   ~\hadoop-3.0.3\share\hadoop\yarn  folder.
+
+10. Format the NameNode
+
+Open cmd as Run as Administrator and type:
+
+hdfs namenode -format
+
+11. Testing
+
+Open cmd as Run as Administrator
+
+Change directory to: C:\Hadoop-3.3.0\sbin
+
+Type: start-all.cmd
+
+OR
+
+start-dfs.cmd
+start-yarn.cmd
+
+You will get 4 more running threads for:
+
+Datanode
+Namenode
+Resource Manager
+Node Manager
+Output
+12. Type JPS Command
+
+Type: jps
+
+You will get the running Hadoop services output.
+
+13. Run Hadoop on Browser
+
+Open browser and run:
+
+http://localhost:9870/
