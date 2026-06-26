@@ -2,7 +2,7 @@
 # Naive Bayes
 
 # Importing the dataset
-dataset = read.csv('C:/Users/IT-SECTION/Desktop/BDA PRACT 4-5/Pract 4A/Social_Network_Ads.csv')
+dataset = read.csv('C:/Atiya/MSC-IT/SY/Big Data/Practicals/Social_Network_Ads.csv')
 dataset = dataset[3:5]
 
 # Encoding the target feature as factor
